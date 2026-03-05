@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Футбольный Мир</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            min-height: 100vh;
+            position: relative;``````````````````````````````````
+        }
+
+        /* Поле */
+        .field-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                #27ae60 0%, #2ecc71 10%, #27ae60 20%, 
+                #2ecc71 30%, #27ae60 40%, #2ecc71 50%,
+                #27ae60 60%, #2ecc71 70%, #27ae60 80%,
+                #2ecc71 90%, #27ae60 100%);
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        /* Хедер */
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ball-animation {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            top: 50%;
+            left: -50px;
+            animation: roll 5s linear infinite;
+        }
+
+        @keyframes roll {
+            to {
+                left: calc(100% + 50px);
+                transform: rotate(720deg);
+            }
+        }
+
+        h1 {
+            font-size: 4rem;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            margin-bottom: 1rem;
+        }
+
+        .tagline {
+            color: #ecf0f1;
+            font-size: 1.5rem;
+            font-style: italic;
+        }
+
+        /* Навигация */
+        .navbar {
+            background: rgba(44, 62, 80, 0.95);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-menu a:hover {
+            background: #27ae60;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Карточки лиг */
+        .leagues-section {
+            margin: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .leagues-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .league-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .league-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .league-header {
+            padding: 2rem;
+            text-align: center;
+            font-size: 3rem;
+        }
+
+        .league-info {
+            padding: 1.5rem;
+            background: #f8f9fa;
+        }
+
+        .league-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .league-details {
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+
+        /* Статистика */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #27ae60, #2ecc71, #27ae60);
+            animation: slideGradient 3s linear infinite;
+        }
+
+        @keyframes slideGradient {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        .stat-label {
+            color: #34495e;
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Игроки */
+        .players-showcase {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 3rem;
+            margin: 3rem 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .players-carousel {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            padding: 2rem 0;
+            scroll-snap-type: x mandatory;
+        }
+
+        .player-card {
+            min-width: 250px;
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            scroll-snap-align: center;
+            transition: all 0.3s;
+        }
+
+        .player-card:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .player-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .player-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .player-team {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        /* Гол */
+        .goal-celebration {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 10rem;
+            color: #f39c12;
+            text-shadow: 0 0 50px rgba(243, 156, 18, 0.8);
+            display: none;
+            z-index: 1000;
+            animation: goalAnimation 2s ease-out;
+        }
+
+        @keyframes goalAnimation {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(0);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.5) rotate(180deg);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Матч */
+        .match-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .match-teams {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 2rem 0;
+        }
+
+        .team {
+            text-align: center;
+        }
+
+        .team-flag {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .team-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .vs {
+            font-size: 2rem;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .match-score {
+            text-align: center;
+            font-size: 3rem;
+            color: #27ae60;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .match-time {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="field-bg"></div>
+    <div class="ball-animation"></div>
+    <div class="goal-celebration" id="goalCelebration">⚽ GOAL!</div>
+
+    <header>
+        <h1>⚽ ФУТБОЛЬНЫЙ МИР</h1>
+        <p class="tagline">Больше, чем просто игра</p>
+    </header>
+
+    <nav class="navbar">
+        <ul class="nav-menu">
+            <li><a href="#leagues">🏆 Лиги</a></li>
+            <li><a href="#teams">👥 Команды</a></li>
+            <li><a href="#players">⭐ Игроки</a></li>
+            <li><a href="#matches">📅 Матчи</a></li>
+            <li><a href="#stats">📊 Статистика</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section class="match-card">
+            <div class="match-teams">
+                <div class="team">
+                    <div class="team-flag">🇪🇸</div>
+                    <div class="team-name">Барселона</div>
+                </div>
+                <div class="vs">VS</div>
+                <div class="team">
+                    <div class="team-flag">🇦🇷</div>
+                    <div class="team-name">Реал Мадрид</div>
+                </div>
+            </div>
+            <div class="match-score">2 - 1</div>
+            <div class="match-time">⏰ 85 минута</div>
+        </section>
+
+        <section id="stats" class="stats-container">
+            <div class="stat-box">
+                <div class="stat-number">90</div>
+                <div class="stat-label">Минут в матче</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">11</div>
+                <div class="stat-label">Игроков в команде</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">1863</div>
+                <div class="stat-label">Год создания правил</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">4</div>
+                <div class="stat-label">Максимум замен</div>
+            </div>
+        </section>
+
+        <section id="leagues" class="leagues-section">
+            <h2 class="section-title">ТОП ЛИГИ МИРА</h2>
+            <div class="leagues-grid">
+                <div class="league-card">
+                    <div class="league-header">🏴󐁧󐁢󐁥󐁮󐁧󐁿</div>
+                    <div class="league-info">
+                        <div class="league-name">Премьер-лига</div>
+                        <div class="league-details">Англия • 20 команд • Основана в 1992</div>
+                    </div>
+                </div>
+                <div class="league-card">
+                    <div class="league-header">🇪🇸</div>
+                    <div class="league-info">
+                        <div class="league-name">Ла Лига</div>
+                        <div class="league-details">Испания • 20 команд • Основана в 1929</div>
+                    </div>
+                </div>
+                <div class="league-card">
+                    <div class="league-header">🇮🇹</div>
+                    <div class="league-info">
+                        <div class="league-name">Серия А</div>
+                        <div class="league-details">Италия • 20 команд • Основана в 1898</div>
+                    </div>
+                </div>
+                <div class="league-card">
+                    <div class="league-header">🇩🇪</div>
+                    <div class="league-info">
+                        <div class="league-name">Бундеслига</div>
+                        <div class="league-details">Германия • 18 команд • Основана в 1963</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="players" class="players-showcase">
+            <h2 class="section-title">ЛЕГЕНДЫ ФУТБОЛА</h2>
+            <div class="players-carousel">
+                <div class="player-card">
+                    <div class="player-avatar">🇦🇷</div>
+                    <div class="player-name">Пеле</div>
+                    <div class="player-team">3× Чемпион мира</div>
+                </div>
+                <div class="player-card">
+                    <div class="player-avatar">🇦🇷</div>
+                    <div class="player-name">Роналдиньо</div>
+                    <div class="player-team">Барселона, Милан</div>
+                </div>
+                <div class="player-card">
+                    <div class="player-avatar">🇵🇹</div>
+                    <div class="player-name">Криштиану Роналду</div>
+                    <div class="player-team">Манчестер Юнайтед</div>
+                </div>
+                <div class="player-card">
+                    <div class="player-avatar">🇦🇷</div>
+                    <div class="player-name">Неймар</div>
+                    <div class="player-team">ПСЖ</div>
+                </div>
+                <div class="player-card">
+                    <div class="player-avatar">🇦🇷</div>
+                    <div class="player-name">Месси</div>
+                    <div class="player-team">ПСЖ</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Анимация гола
+        setInterval(() => {
+            if(Math.random() > 0.8) {
+                const goal = document.getElementById('goalCelebration');
+                goal.style.display = 'block';
+                setTimeout(() => {
+                    goal.style.display = 'none';
+                }, 2000);
+            }
+        }, 5000);
+
+        // Обновление времени матча
+        let minutes = 85;
+        setInterval(() => {
+            minutes++;
+            if(minutes > 90) minutes = 1;
+            document.querySelector('.match-time').textContent = `⏰ ${minutes} минута`;
+        }, 3000);
+    </script>
+</body>
+</html>
